@@ -37,9 +37,9 @@ function Home() {
                                     <Link to="/Login"className="btn btn-primary btn-lg px-4 py-3">
                                         <i className="fas fa-user me-2"></i>Sou Cliente
                                     </Link>
-                                    <a href="login_empresa.html" className="btn btn-outline-primary btn-lg px-4 py-3">
+                                    <Link to="/LoginEmpresa" className="btn btn-outline-primary btn-lg px-4 py-3">
                                         <i className="fas fa-building me-2"></i>Sou Empresa
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </div>
