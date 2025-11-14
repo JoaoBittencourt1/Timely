@@ -4,14 +4,16 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 
+import { Link } from "react-router-dom";
+
 function Login() {
     return (
         <div>
             <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
                 <div className="container">
-                    <a className="navbar-brand fw-bold text-primary" href="index.html">
+                    <Link className="navbar-brand fw-bold text-primary" to="/home">
                         <i className="fas fa-clock me-2"></i>Timely
-                    </a>
+                    </Link>
                 </div>
             </nav>
 
@@ -51,9 +53,9 @@ function Login() {
                                 <div className="text-center">
                                     <p className="text-muted mb-0">
                                         Não tem uma conta?
-                                        <a href="cadastro_cliente.html" className="text-primary text-decoration-none fw-bold">
+                                        <Link to="/cadastroCliente" className="text-primary text-decoration-none fw-bold">
                                             Cadastre-se aqui
-                                        </a>
+                                        </Link>
                                     </p>
                                 </div>
 
@@ -62,9 +64,9 @@ function Login() {
                                 <div className="text-center">
                                     <p className="text-muted mb-0">
                                         É uma empresa?
-                                        <a href="login_empresa.html" className="text-primary text-decoration-none fw-bold">
+                                        <Link to="/loginEmpresa" className="text-primary text-decoration-none fw-bold">
                                             Faça login como empresa
-                                        </a>
+                                        </Link>
                                     </p>
                                 </div>
                             </div>

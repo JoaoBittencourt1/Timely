@@ -3,6 +3,11 @@ import './App.css';
 import Home from "./pages/home/Home.js"
 import Login from './pages/Login/Login.js'
 import LoginEmpresa from "./pages/LoginEmpresa/LoginEmpresa.js"
+import CadastroCliente from './pages/CadastroCliente/CadastroCliente.js';
+import CadastroEmpresa from './pages/CadastroEmpresa/CadastroEmpresa.js';
+import Cliente from './pages/cliente/Cliente.js';
+import Empresa from './pages/Empresa/Empresa.js';
+
 
 function App() {
   return (
@@ -12,7 +17,11 @@ function App() {
 
           <Route path="/home" element={<Home/>}/>
           <Route path="/login" element={(<Login/>)}/>
-          <Route path="/LoginEmpresa" element={(<LoginEmpresa/>)}/>
+          <Route path="/loginEmpresa" element={(<LoginEmpresa/>)}/>
+          <Route path="/cadastroCliente" element={(<CadastroCliente/>)}/>
+          <Route path="/cadastroEmpresa" element={(<CadastroEmpresa/>)}/>
+          <Route path="/cliente" element={(<Cliente/>)}/>
+          <Route path="/empresa" element={(<Empresa/>)}/>
       </Routes>
     </Router>
     

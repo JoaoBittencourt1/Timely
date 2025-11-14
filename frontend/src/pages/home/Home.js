@@ -14,9 +14,9 @@ function Home() {
         <div>
             <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
                 <div className="container">
-                    <a className="navbar-brand fw-bold text-primary" href="index.html">
+                    <Link className="navbar-brand fw-bold text-primary" to="/home">
                         <i className="fas fa-clock me-2"></i>Timely
-                    </a>
+                    </Link>
                 </div>
             </nav>
 
