@@ -4,9 +4,37 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import axios from "axios";
 
 function LoginEmpresa() {
+    const [email, setEmail] = useState("");
+    const [senha, setSenha] = useState("");
+    const navigate = useNavigate();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            const response = await axios.post("http://localhost:8080/empresa/login", {
+                email,
+                senha
+            });
+
+            if (response.data.sucesso) {
+                localStorage.setItem("empresa", JSON.stringify(response.data.empresa));
+                alert(response.data.mensagem);
+                navigate("/home");
+            } else {
+                alert(response.data.mensagem || "Credenciais inválidas");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Erro ao conectar ao servidor.");
+        }
+    };
+
     return (
         <div>
             <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
@@ -23,20 +51,12 @@ function LoginEmpresa() {
                         <div className="col-md-6 col-lg-5">
                             <div className="form-container">
                                 <div className="text-center mb-4">
-                                    <i
-                                        className="fas fa-building text-primary mb-3"
-                                        style={{ fontSize: "4rem" }}
-                                    ></i>
-
+                                    <i className="fas fa-building text-primary mb-3" style={{ fontSize: "4rem" }}></i>
                                     <h2 className="fw-bold text-primary">Login Empresa</h2>
-                                    <p className="text-muted">
-                                        Entre na sua conta para gerenciar agendamentos
-                                    </p>
+                                    <p className="text-muted">Entre na sua conta para gerenciar agendamentos</p>
                                 </div>
 
-                                <div id="alert-container"></div>
-
-                                <form id="loginEmpresaForm">
+                                <form id="loginEmpresaForm" onSubmit={handleSubmit}>
                                     <div className="mb-3">
                                         <label htmlFor="email" className="form-label">
                                             <i className="fas fa-envelope me-2"></i>E-mail
@@ -45,7 +65,8 @@ function LoginEmpresa() {
                                             type="email"
                                             className="form-control"
                                             id="email"
-                                            name="email"
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
                                             required
                                         />
                                     </div>
@@ -58,7 +79,8 @@ function LoginEmpresa() {
                                             type="password"
                                             className="form-control"
                                             id="senha"
-                                            name="senha"
+                                            value={senha}
+                                            onChange={(e) => setSenha(e.target.value)}
                                             required
                                         />
                                     </div>
@@ -71,11 +93,8 @@ function LoginEmpresa() {
                                 <div className="text-center">
                                     <p className="text-muted mb-0">
                                         Não tem uma conta?
-                                        <Link
-                                            to="/cadastroEmpresa"
-                                            className="text-primary text-decoration-none fw-bold"
-                                        >
-                                            Cadastre sua empresa
+                                        <Link to="/cadastroEmpresa" className="text-primary text-decoration-none fw-bold">
+                                            {" "}Cadastre sua empresa
                                         </Link>
                                     </p>
                                 </div>
@@ -85,10 +104,7 @@ function LoginEmpresa() {
                                 <div className="text-center">
                                     <p className="text-muted mb-0">
                                         É um cliente?
-                                        <Link
-                                            to="/login"
-                                            className="text-primary text-decoration-none fw-bold"
-                                        >
+                                        <Link to="/login" className="text-primary text-decoration-none fw-bold">
                                             Faça login como cliente
                                         </Link>
                                     </p>

@@ -1,14 +1,56 @@
 import "../styles/Geral.css";
-
 import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 
-
-import { Link } from "react-router-dom";
-
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import axios from "axios";
 
 function CadastroCliente() {
+    const navigate = useNavigate();
+
+    const [form, setForm] = useState({
+        nome: "",
+        email: "",
+        telefone: "",
+        senha: "",
+        confirmarSenha: ""
+    });
+
+    const [mensagem, setMensagem] = useState("");
+
+    function handleChange(e) {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    }
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+
+        // valida senha
+        if (form.senha !== form.confirmarSenha) {
+            setMensagem("As senhas não coincidem!");
+            return;
+        }
+
+        try {
+            const response = await axios.post("http://localhost:8080/cliente/criar", {
+                nome: form.nome,
+                email: form.email,
+                telefone: form.telefone,
+                senha: form.senha
+            });
+
+            setMensagem("Cadastro realizado com sucesso!");
+
+            // redireciona após 1.5s
+            setTimeout(() => navigate("/login"), 1500);
+
+        } catch (error) {
+            console.error("Erro ao cadastrar:", error);
+            setMensagem("Erro ao conectar ao servidor.");
+        }
+    }
+
     return (
         <div>
             <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
@@ -33,9 +75,11 @@ function CadastroCliente() {
                                     <p className="text-muted">Crie sua conta para agendar serviços</p>
                                 </div>
 
-                                <div id="alert-container"></div>
+                                {mensagem && (
+                                    <div className="alert alert-info text-center">{mensagem}</div>
+                                )}
 
-                                <form id="cadastroClienteForm">
+                                <form onSubmit={handleSubmit}>
                                     <div className="mb-3">
                                         <label htmlFor="nome" className="form-label">
                                             <i className="fas fa-user me-2"></i>Nome Completo
@@ -45,6 +89,8 @@ function CadastroCliente() {
                                             className="form-control"
                                             id="nome"
                                             name="nome"
+                                            value={form.nome}
+                                            onChange={handleChange}
                                             required
                                         />
                                     </div>
@@ -58,6 +104,8 @@ function CadastroCliente() {
                                             className="form-control"
                                             id="email"
                                             name="email"
+                                            value={form.email}
+                                            onChange={handleChange}
                                             required
                                         />
                                     </div>
@@ -72,6 +120,8 @@ function CadastroCliente() {
                                             id="telefone"
                                             name="telefone"
                                             placeholder="(11) 99999-9999"
+                                            value={form.telefone}
+                                            onChange={handleChange}
                                             required
                                         />
                                     </div>
@@ -85,8 +135,10 @@ function CadastroCliente() {
                                             className="form-control"
                                             id="senha"
                                             name="senha"
-                                            minLength="6"
+                                            value={form.senha}
+                                            onChange={handleChange}
                                             required
+                                            minLength="6"
                                         />
                                         <div className="form-text">Mínimo de 6 caracteres</div>
                                     </div>
@@ -100,6 +152,8 @@ function CadastroCliente() {
                                             className="form-control"
                                             id="confirmarSenha"
                                             name="confirmarSenha"
+                                            value={form.confirmarSenha}
+                                            onChange={handleChange}
                                             required
                                         />
                                     </div>
