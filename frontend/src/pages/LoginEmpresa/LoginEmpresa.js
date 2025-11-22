@@ -25,7 +25,7 @@ function LoginEmpresa() {
             if (response.data.sucesso) {
                 localStorage.setItem("empresa", JSON.stringify(response.data.empresa));
                 alert(response.data.mensagem);
-                navigate("/home");
+                navigate("/cadastroServico");
             } else {
                 alert(response.data.mensagem || "Credenciais inválidas");
             }

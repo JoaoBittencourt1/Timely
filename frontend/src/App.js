@@ -7,6 +7,10 @@ import CadastroCliente from './pages/CadastroCliente/CadastroCliente.js';
 import CadastroEmpresa from './pages/CadastroEmpresa/CadastroEmpresa.js';
 import Cliente from './pages/cliente/Cliente.js';
 import Empresa from './pages/Empresa/Empresa.js';
+import CadastroServico from './pages/CadastroServico/CadastroServico.js';
+import ListaServicos from './pages/ListarServicos.js/ListarServicos.js';
+import Planos from "./pages/Planos/Planos.js";
+import CheckoutAssinatura from "./pages/CheckoutAssinatura/CheckoutAssinatura.js";
 
 
 function App() {
@@ -22,6 +26,10 @@ function App() {
           <Route path="/cadastroEmpresa" element={(<CadastroEmpresa/>)}/>
           <Route path="/cliente" element={(<Cliente/>)}/>
           <Route path="/empresa" element={(<Empresa/>)}/>
+          <Route path="/cadastroServico" element={(<CadastroServico/>)}/>
+          <Route path="/servicos" element={(<ListaServicos/>)}/>
+          <Route path="/planos" element={<Planos />} />
+          <Route path="/checkout" element={<CheckoutAssinatura />} />
       </Routes>
     </Router>
     

@@ -30,9 +30,8 @@ function Login() {
                 console.log("Cliente logado:", response.data.cliente);
 
                 // Redireciona para a home
-                navigate("/home");
+                navigate("/servicos");
             } else {
-                alert(senha)
 
                 alert(response.data.mensagem || "Credenciais inválidas");
             }
